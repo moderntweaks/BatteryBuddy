@@ -1,11 +1,11 @@
 export ARCHS = arm64 arm64e
-export SYSROOT = $(THEOS)/sdks/iPhoneOS14.4.sdk
-
 ifneq ($(THEOS_PACKAGE_SCHEME), rootless)
+export SYSROOT = $(THEOS)/sdks/iPhoneOS14.4.sdk
 export TARGET = iphone:clang:14.4:13.0
 export PREFIX = $(THEOS)/toolchain/Xcode.xctoolchain/usr/bin/
 else
-export TARGET = iphone:clang:14.4:15.0
+# Rootless builds use the iOS 16.5 SDK that Theos ships.
+export TARGET = iphone:clang:16.5:15.0
 endif
 
 INSTALL_TARGET_PROCESSES = SpringBoard

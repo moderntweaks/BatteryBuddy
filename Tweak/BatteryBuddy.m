@@ -107,6 +107,14 @@ void _UIBatteryView_refreshIcon(_UIBatteryView* self, SEL _cmd) {
 }
 
 void _UIBatteryView_updateIconColor(_UIBatteryView* self, SEL _cmd) {
+	// Since iOS 26 the fill takes its color without asking -fillColor, and its layer is above
+	// the buddy: the fill is made faint here instead, and the buddy put in front of it.
+	if ([[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:(NSOperatingSystemVersion){26, 0, 0}] && [self respondsToSelector:@selector(percentFillLayer)]) {
+		[[self performSelector:@selector(percentFillLayer)] setOpacity:0.25];
+		[[[self batteryBuddyStatusBarIconImageView] layer] setZPosition:1];
+		[[[self batteryBuddyStatusBarChargerImageView] layer] setZPosition:1];
+	}
+
 	[[self batteryBuddyStatusBarIconImageView] setImage:[[[self batteryBuddyStatusBarIconImageView] image] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate]];
 	[[self batteryBuddyStatusBarChargerImageView] setImage:[[[self batteryBuddyStatusBarChargerImageView] image] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate]];
 

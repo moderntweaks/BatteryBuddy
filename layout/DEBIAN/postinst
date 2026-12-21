@@ -1,7 +1,6 @@
 #!/bin/sh
 
-if [ -d /var/mobile/Documents/dev.traurige/ ]; then
-    chown -R mobile:mobile /var/mobile/Documents/dev.traurige/
-elif [ -d /var/jb/var/mobile/Documents/dev.traurige/ ]; then
-    chown -R mobile:mobile /var/jb/var/mobile/Documents/dev.traurige/
-fi
+# Before 1.3.5+mt1 the pictures were in Documents; the package has them now.
+rm -rf /var/mobile/Documents/dev.traurige/BatteryBuddy /var/jb/var/mobile/Documents/dev.traurige/BatteryBuddy 2>/dev/null
+rmdir /var/mobile/Documents/dev.traurige /var/jb/var/mobile/Documents/dev.traurige 2>/dev/null
+exit 0

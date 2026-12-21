@@ -10,7 +10,8 @@
 #import <UIKit/UIKit.h>
 #import "../Preferences/PreferenceKeys.h"
 
-#define kDocumentPath ROOT_PATH_NS_VAR(@"/var/mobile/Documents/dev.traurige/BatteryBuddy/")
+// The pictures are in the package, under the jailbreak's root (under /var/jb when rootless).
+#define kDocumentPath ROOT_PATH_NS(@"/Library/Application Support/BatteryBuddy/")
 
 BOOL isCharging = NO;
 
